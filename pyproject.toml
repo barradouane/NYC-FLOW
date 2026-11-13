@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=78"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nyc-traffic"
+version = "0.1.0"
+description = "Historical mobility analytics and live traffic insights without model training"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.162.5",
+  "uvicorn==0.54.0",
+  "pydantic==2.14.3",
+  "httpx==0.28.1",
+  "redis==8.1.0",
+  "kafka-python==3.0.13",
+  "python-dotenv==1.2.4",
+  "tzdata==2026.6",
+  "pyshp==3.1.8",
+]
+
+[project.optional-dependencies]
+dev = ["ruff==0.17.4"]
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["traffic*", "services*"]
+exclude = [".runtime*", ".downloads*", "dashboard*", "NYC-YELLOW-TAXI-DATA*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
