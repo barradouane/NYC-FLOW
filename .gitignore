@@ -85,7 +85,11 @@ coverage/
 
 # Documentation and presentation files
 *.[mM][dD]
-docs/
+!/README.md
+/docs/*
+!/docs/images/
+/docs/images/*
+!/docs/images/.gitkeep
 *.ppt
 *.pptx
 *.pdf
@@ -97,3 +101,9 @@ docs/
 *.jpg
 *.jpeg
 *.webp
+
+# Screenshots included in the README
+!/docs/images/*.png
+!/docs/images/*.jpg
+!/docs/images/*.jpeg
+!/docs/images/*.webp
