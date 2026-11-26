@@ -86,6 +86,7 @@ coverage/
 # Documentation and presentation files
 *.[mM][dD]
 !/README.md
+!/README.en.md
 /docs/*
 !/docs/images/
 /docs/images/*

@@ -1,5 +1,7 @@
 # Flow NYC
 
+**Français** · [English](README.en.md)
+
 **Comprendre les déplacements des taxis jaunes à New York.**
 
 Flow NYC est un observatoire qui permet d’explorer plusieurs années de courses de taxis jaunes. Il aide à repérer les zones les plus fréquentées, les principales connexions entre les zones et les variations d’activité au fil de la journée.
