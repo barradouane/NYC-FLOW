@@ -2,11 +2,11 @@
 
 **Français** · [English](README.en.md)
 
-**Comprendre les déplacements des taxis jaunes à New York.**
+**538,7 millions de courses · 263 zones · 117 mois**
 
-Flow NYC est un observatoire qui permet d’explorer plusieurs années de courses de taxis jaunes. Il aide à repérer les zones les plus fréquentées, les principales connexions entre les zones et les variations d’activité au fil de la journée.
+Où commence une course de taxi jaune à New York ? Flow NYC permet d’explorer les flux entre quartiers, de comparer les heures de pointe et de rejouer une journée à partir des données historiques de la NYC TLC.
 
-L’application propose deux façons de découvrir ces déplacements : consulter les données historiques ou rejouer une période passée pour suivre l’arrivée progressive des courses.
+[Carte des départs](docs/images/historique.png) · [Flux entre zones](docs/images/connexions.png) · [Simulation](docs/images/simulation.png)
 
 ## Les données en quelques chiffres
 
@@ -103,7 +103,13 @@ Sur cette semaine :
 
 Ces résultats illustrent les comparaisons possibles entre les zones. Leur classement dépend de la période choisie.
 
-## Bien interpréter les résultats
+## Du fichier source à la carte
+
+Le [service d’ingestion](services/historical/ingest.py) prépare l’historique. Les [agrégations de mobilité](services/mobility/rollups.py) alimentent les indicateurs par zone. Le [client du tableau de bord](dashboard/src/lib/api.ts) interroge l’[API](services/api/main.py) sous `/api`, sans ajouter de jeton utilisateur aux lectures de mobilité.
+
+Pour suivre un calcul, partir de `GET /api/mobility/flows` et comparer les volumes par couple origine-destination sur la même période.
+
+## Méthode de lecture
 
 Les observations concernent les **taxis jaunes**. Elles donnent un aperçu de leur activité, avec une couverture qui varie selon les zones et les périodes.
 
