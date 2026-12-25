@@ -12,6 +12,31 @@ Flow NYC permet de comparer le nombre moyen de départs de taxis jaunes par jour
 
 [Flux entre zones](docs/images/connexions.png) · [Simulation](docs/images/simulation.png)
 
+## Architecture des données
+
+```mermaid
+flowchart TD
+    A["Fichiers Parquet de la NYC TLC"] --> B["Historique · HDFS et PySpark"]
+    A --> C["Simulation · Relecture des courses"]
+    B --> D["Indicateurs par zone et par trajet"]
+    C --> E["Kafka"]
+    E --> F["Spark Structured Streaming"]
+    F --> G["Redis · État de la simulation"]
+    D --> H["FastAPI"]
+    G --> H
+    H --> I["Tableau de bord React"]
+```
+
+**Historique.** Après [ingestion](services/historical/ingest.py) et nettoyage, [PySpark](services/mobility/main.py) regroupe les courses par origine et destination. Pour chaque mois, le traitement relit les résultats et compare la somme des courses au nombre de lignes valides. Un écart interrompt le calcul avant la [publication des indicateurs](services/mobility/rollups.py).
+
+**Simulation.** Le [service de relecture](services/replay/main.py) publie les courses historiques dans Kafka. [Spark Structured Streaming](services/streaming/main.py) met à jour les événements récents dans Redis et archive le flux dans HDFS.
+
+**Exemple de requête.** Pour retrouver les flux de la semaine affichée sur la carte, le [tableau de bord](dashboard/src/lib/api.ts) peut interroger l’[API](services/api/main.py) sans joindre de jeton utilisateur.
+
+```http
+GET /api/mobility/flows?start=2026-09-01&end=2026-09-07
+```
+
 ## Les données en quelques chiffres
 
 | Repère | Contenu du projet |
@@ -102,12 +127,6 @@ Sur cette semaine :
 - La zone **Midtown Center** enregistre **28 161 départs**, soit **4 023 départs par jour en moyenne**.
 
 Ces résultats illustrent les comparaisons possibles entre les zones. Leur classement dépend de la période choisie.
-
-## Du fichier source à la carte
-
-Le [service d’ingestion](services/historical/ingest.py) prépare l’historique. Les [agrégations de mobilité](services/mobility/rollups.py) alimentent les indicateurs par zone. Le [client du tableau de bord](dashboard/src/lib/api.ts) interroge l’[API](services/api/main.py) sous `/api`, sans ajouter de jeton utilisateur aux lectures de mobilité.
-
-Pour suivre un calcul, partir de `GET /api/mobility/flows` et comparer les volumes par couple origine-destination sur la même période.
 
 ## Méthode de lecture
 
