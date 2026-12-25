@@ -4,11 +4,40 @@
 
 **538.7 million trips · 263 zones · 117 months**
 
-Where do New York City’s yellow taxi trips begin? Flow NYC maps connections between neighbourhoods, compares busy hours and replays a day using historical NYC TLC records.
+Flow NYC compares average daily yellow taxi pickups across 263 New York City zones. Select a zone to explore passenger destinations, track arrivals by hour or replay a day using historical NYC TLC records.
 
-[Pickup map](docs/images/historique.png) · [Zone connections](docs/images/connexions.png) · [Replay](docs/images/simulation.png)
+![Average daily yellow taxi pickups by zone, September 1–7, 2026](docs/images/historique.png)
+
+*Average daily pickups by zone, based on 710,488 trips from September 1–7, 2026.*
+
+[Zone connections](docs/images/connexions.png) · [Replay](docs/images/simulation.png)
 
 The screenshots show the current French-language interface. The descriptions below explain its pages and features in English.
+
+## Data architecture
+
+```mermaid
+flowchart TD
+    A["NYC TLC Parquet files"] --> B["History · HDFS and PySpark"]
+    A --> C["Simulation · Trip replay"]
+    B --> D["Zone and route metrics"]
+    C --> E["Kafka"]
+    E --> F["Spark Structured Streaming"]
+    F --> G["Redis · Simulation state"]
+    D --> H["FastAPI"]
+    G --> H
+    H --> I["React dashboard"]
+```
+
+**Historical analysis.** After [ingestion](services/historical/ingest.py) and cleaning, [PySpark](services/mobility/main.py) groups trips by origin and destination. Each month, the job reads the output back and compares the sum of trip counts with the number of valid input rows. A mismatch stops the job before it [publishes the metrics](services/mobility/rollups.py).
+
+**Simulation.** The [replay service](services/replay/main.py) publishes historical trips to Kafka. [Spark Structured Streaming](services/streaming/main.py) updates recent events in Redis and archives the stream in HDFS.
+
+**Example request.** To retrieve flows for the week shown on the map, the [dashboard](dashboard/src/lib/api.ts) can query the [API](services/api/main.py) without attaching a user token.
+
+```http
+GET /api/mobility/flows?start=2026-09-01&end=2026-09-07
+```
 
 ## The data at a glance
 
@@ -30,10 +59,6 @@ The **Historical view**, labelled **Historique**, lets you choose a date range a
 ### Where do trips begin?
 
 A map shows the average number of daily pickups in each zone. It helps you identify the busiest areas and select a zone to explore further.
-
-![Average daily yellow taxi pickups by zone, September 1–7, 2026](docs/images/historique.png)
-
-*Example date range: 710,488 trips during September 1–7, 2026.*
 
 ### Which zones are the busiest or quietest?
 
@@ -104,12 +129,6 @@ During that week:
 - **Midtown Center** recorded **28,161 pickups**, an average of **4,023 per day**.
 
 These figures illustrate the comparisons you can make between zones. Their rankings depend on the date range selected.
-
-## From trip records to the map
-
-The [ingestion service](services/historical/ingest.py) prepares historical records. [Mobility rollups](services/mobility/rollups.py) produce zone metrics. The [dashboard client](dashboard/src/lib/api.ts) reads the [API](services/api/main.py) under `/api` without attaching a user token to mobility requests.
-
-To trace a calculation, start with `GET /api/mobility/flows` and compare origin and destination pairs over the same period.
 
 ## Interpreting the results
 
