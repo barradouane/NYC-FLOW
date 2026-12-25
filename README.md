@@ -6,7 +6,11 @@
 
 Flow NYC permet de comparer le nombre moyen de départs de taxis jaunes par jour dans 263 zones de New York. Pour chaque zone, on peut explorer les destinations des passagers, suivre les arrivées selon l’heure et rejouer une journée à partir des données historiques de la NYC TLC.
 
-[Carte des départs](docs/images/historique.png) · [Flux entre zones](docs/images/connexions.png) · [Simulation](docs/images/simulation.png)
+![Carte des départs moyens par jour, du 1er au 7 septembre 2026](docs/images/historique.png)
+
+*Départs moyens par jour et par zone, calculés sur 710 488 courses du 1er au 7 septembre 2026.*
+
+[Flux entre zones](docs/images/connexions.png) · [Simulation](docs/images/simulation.png)
 
 ## Les données en quelques chiffres
 
@@ -28,10 +32,6 @@ La page **Historique** permet de choisir une période et de répondre à plusieu
 ### Où commencent les courses ?
 
 Une carte représente le nombre moyen de départs par jour dans chaque zone. Elle permet de repérer les secteurs les plus actifs et de sélectionner une zone pour l’explorer.
-
-![Carte des départs moyens par jour, du 1er au 7 septembre 2026](docs/images/historique.png)
-
-*Exemple de consultation : 710 488 courses sur la semaine du 1er au 7 septembre 2026.*
 
 ### Quelles zones sont les plus ou les moins fréquentées ?
 
