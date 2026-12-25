@@ -4,7 +4,7 @@
 
 **538,7 millions de courses · 263 zones · 117 mois**
 
-Où commence une course de taxi jaune à New York ? Flow NYC permet d’explorer les flux entre quartiers, de comparer les heures de pointe et de rejouer une journée à partir des données historiques de la NYC TLC.
+Flow NYC permet de comparer le nombre moyen de départs de taxis jaunes par jour dans 263 zones de New York. Pour chaque zone, on peut explorer les destinations des passagers, suivre les arrivées selon l’heure et rejouer une journée à partir des données historiques de la NYC TLC.
 
 [Carte des départs](docs/images/historique.png) · [Flux entre zones](docs/images/connexions.png) · [Simulation](docs/images/simulation.png)
 
