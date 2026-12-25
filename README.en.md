@@ -2,11 +2,11 @@
 
 [Français](README.md) · **English**
 
-**Understanding yellow taxi trips in New York City.**
+**538.7 million trips · 263 zones · 117 months**
 
-Flow NYC helps you explore several years of yellow taxi trips. It shows which areas are busiest, how zones are connected and how activity changes throughout the day.
+Where do New York City’s yellow taxi trips begin? Flow NYC maps connections between neighbourhoods, compares busy hours and replays a day using historical NYC TLC records.
 
-The application offers two ways to explore these journeys: browse historical records or replay a past period and watch completed trips appear progressively.
+[Pickup map](docs/images/historique.png) · [Zone connections](docs/images/connexions.png) · [Replay](docs/images/simulation.png)
 
 The screenshots show the current French-language interface. The descriptions below explain its pages and features in English.
 
@@ -104,6 +104,12 @@ During that week:
 - **Midtown Center** recorded **28,161 pickups**, an average of **4,023 per day**.
 
 These figures illustrate the comparisons you can make between zones. Their rankings depend on the date range selected.
+
+## From trip records to the map
+
+The [ingestion service](services/historical/ingest.py) prepares historical records. [Mobility rollups](services/mobility/rollups.py) produce zone metrics. The [dashboard client](dashboard/src/lib/api.ts) reads the [API](services/api/main.py) under `/api` without attaching a user token to mobility requests.
+
+To trace a calculation, start with `GET /api/mobility/flows` and compare origin and destination pairs over the same period.
 
 ## Interpreting the results
 
